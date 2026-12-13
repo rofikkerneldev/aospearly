@@ -39,7 +39,12 @@ cp "$HERE/manifest/qpr2-early.xml" .repo/local_manifests/qpr2-early.xml
 
 repo sync -c -j"$JOBS" --no-clone-bundle --force-sync
 
+# MANDATORY: bring QPR2 into the LineageOS forks.  qpr2-early.xml only
+# pins the AOSP remote to the QPR2 tag; without this step the forks stay
+# on lineage-24.0 and patches/ will not apply.  Not optional.
+"$HERE/merge-qpr2.sh" "$DEST"
+
 echo
 echo "Tree ready at: $DEST"
-echo "Next: source build/envsetup.sh && lunch lineage_timelm-cp4a-eng && mka bacon"
-echo "Apply the patches from this repository first, see ./apply.sh"
+echo "Next: $HERE/apply.sh $DEST"
+echo "Then: source build/envsetup.sh && lunch lineage_timelm-cp4a-eng && mka bacon"
