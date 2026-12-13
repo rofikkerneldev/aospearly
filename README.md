@@ -17,7 +17,7 @@ This repository is the early tree that fills that gap.
 - `manifest/qpr2-early.xml` — the QPR2 project pins used to sync the tree
 - `patches/` — the local fixes needed to build the merged tree
 - `sync.sh` — initialise and sync a tree
-- `apply.sh` — apply the patches, keeping original authorship
+- `apply.sh` — apply the patches to a synced tree
 
 ## Quick start
 
@@ -33,8 +33,6 @@ source build/envsetup.sh
 lunch lineage_timelm-cp4a-eng
 mka bacon
 ```
-
-`apply.sh` 
 
 `sync.sh` initialises from `lineage-24.0` (the branch LineageOS actually
 publishes today) and overlays `manifest/qpr2-early.xml`. Do **not** use
