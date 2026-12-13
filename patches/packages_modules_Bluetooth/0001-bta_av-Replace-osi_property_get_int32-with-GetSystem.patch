@@ -1,0 +1,32 @@
+From 7c44cd43fad1d2153bf829104da920e2dff58f90 Mon Sep 17 00:00:00 2001
+From: Abdur Rofik <rofikcoga@gmail.com>
+Date: Mon, 7 Dec 2026 18:44:40 +0100
+Subject: bta_av: Replace osi_property_get_int32 with GetSystemPropertyUint32
+
+Change-Id: Iab30566a8f9ef1df5918bacfc2f134c7b7f4c879
+---
+ system/bta/av/bta_av_aact.cc | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/system/bta/av/bta_av_aact.cc b/system/bta/av/bta_av_aact.cc
+index 48a768abcd..a93d3cffe6 100644
+--- a/system/bta/av/bta_av_aact.cc
++++ b/system/bta/av/bta_av_aact.cc
+@@ -3070,7 +3070,7 @@ void bta_av_open_at_inc(tBTA_AV_SCB* p_scb, tBTA_AV_DATA* p_data) {
+ // Default A2DP MTK offload coex opcode
+ constexpr uint8_t kA2dpCoexOpcodeDefault = 0xA0;
+ static uint8_t bta_av_get_coex_opcode(void) {
+-  return osi_property_get_int32("persist.bluetooth.a2dp_offload.coex_opcode",
++  return bluetooth::os::GetSystemPropertyUint32("persist.bluetooth.a2dp_offload.coex_opcode",
+             kA2dpCoexOpcodeDefault);
+ }
+ 
+@@ -3151,7 +3151,7 @@ static void offload_vendor_callback(tBTM_VSC_CMPL* param) {
+ 
+ // Number of ACL buffers reserved for A2DP offload coex
+ static uint8_t bta_av_get_coex_buffer_count(void) {
+-  return osi_property_get_int32("persist.bluetooth.a2dp_offload.coex_buf_count", 0);
++  return bluetooth::os::GetSystemPropertyUint32("persist.bluetooth.a2dp_offload.coex_buf_count", 0);
+ }
+ 
+ static void bta_av_vendor_offload_start(tBTA_AV_SCB* p_scb, tBT_A2DP_OFFLOAD* offload_start) {

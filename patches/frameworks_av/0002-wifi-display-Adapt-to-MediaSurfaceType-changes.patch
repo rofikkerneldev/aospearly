@@ -1,0 +1,87 @@
+From 1e9169137d316907d7edd7991c843ef76a0d09a7 Mon Sep 17 00:00:00 2001
+From: Abdur Rofik <rofikcoga@gmail.com>
+Date: Mon, 7 Dec 2026 18:44:40 +0100
+Subject: wifi-display: Adapt to MediaSurfaceType changes
+
+Change-Id: I0a8898149c5f2ea4c5f71884ed92cfa344b30c2e
+---
+ media/libstagefright/wifi-display/source/Converter.cpp     | 2 +-
+ media/libstagefright/wifi-display/source/Converter.h       | 6 +++---
+ .../wifi-display/source/WifiDisplaySource.cpp              | 7 +++++--
+ 3 files changed, 9 insertions(+), 6 deletions(-)
+
+diff --git a/media/libstagefright/wifi-display/source/Converter.cpp b/media/libstagefright/wifi-display/source/Converter.cpp
+index 5502b063ab..619a311323 100644
+--- a/media/libstagefright/wifi-display/source/Converter.cpp
++++ b/media/libstagefright/wifi-display/source/Converter.cpp
+@@ -108,7 +108,7 @@ status_t Converter::init() {
+     return err;
+ }
+ 
+-sp<IGraphicBufferProducer> Converter::getGraphicBufferProducer() {
++sp<MediaSurfaceType> Converter::getGraphicBufferProducer() {
+     CHECK(mFlags & FLAG_USE_SURFACE_INPUT);
+     return mGraphicBufferProducer;
+ }
+diff --git a/media/libstagefright/wifi-display/source/Converter.h b/media/libstagefright/wifi-display/source/Converter.h
+index ad95ab5ce9..17b9ca2363 100644
+--- a/media/libstagefright/wifi-display/source/Converter.h
++++ b/media/libstagefright/wifi-display/source/Converter.h
+@@ -18,12 +18,12 @@
+ 
+ #define CONVERTER_H_
+ 
++#include <gui/Flags.h>
+ #include <media/stagefright/foundation/AHandler.h>
+ 
+ namespace android {
+ 
+ struct ABuffer;
+-class IGraphicBufferProducer;
+ struct MediaCodec;
+ class MediaCodecBuffer;
+ 
+@@ -51,7 +51,7 @@ struct Converter : public AHandler {
+ 
+     status_t init();
+ 
+-    sp<IGraphicBufferProducer> getGraphicBufferProducer();
++    sp<MediaSurfaceType> getGraphicBufferProducer();
+ 
+     size_t getInputBufferCount() const;
+ 
+@@ -105,7 +105,7 @@ private:
+     sp<MediaCodec> mEncoder;
+     sp<AMessage> mEncoderActivityNotify;
+ 
+-    sp<IGraphicBufferProducer> mGraphicBufferProducer;
++    sp<MediaSurfaceType> mGraphicBufferProducer;
+ 
+     Vector<sp<MediaCodecBuffer> > mEncoderInputBuffers;
+     Vector<sp<MediaCodecBuffer> > mEncoderOutputBuffers;
+diff --git a/media/libstagefright/wifi-display/source/WifiDisplaySource.cpp b/media/libstagefright/wifi-display/source/WifiDisplaySource.cpp
+index 96aceb1df4..84234cc197 100644
+--- a/media/libstagefright/wifi-display/source/WifiDisplaySource.cpp
++++ b/media/libstagefright/wifi-display/source/WifiDisplaySource.cpp
+@@ -25,7 +25,9 @@
+ #include <media/stagefright/FoundationUtils.h>
+ 
+ #include <binder/IServiceManager.h>
++#include <gui/Flags.h>
+ #include <gui/IGraphicBufferProducer.h>
++#include <gui/Surface.h>
+ #include <media/IHDCP.h>
+ #include <media/IMediaPlayerService.h>
+ #include <media/IRemoteDisplayClient.h>
+@@ -428,8 +430,9 @@ void WifiDisplaySource::onMessageReceived(const sp<AMessage> &msg) {
+                                     NULL /* interlaced */));
+ 
+                         mClient->onDisplayConnected(
+-                                mClientInfo.mPlaybackSession
+-                                    ->getSurfaceTexture(),
++                                mediaflagtools::igbpToSurfaceType(
++                                        mClientInfo.mPlaybackSession
++                                            ->getSurfaceTexture()),
+                                 width,
+                                 height,
+                                 mUsingHDCP

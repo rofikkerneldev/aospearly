@@ -1,0 +1,27 @@
+From ca3055bddb5af66a62980a41f375559155e3d90c Mon Sep 17 00:00:00 2001
+From: Abdur Rofik <rofikcoga@gmail.com>
+Date: Mon, 7 Dec 2026 18:44:40 +0100
+Subject: libstdc++: Mark headers available to vendor, product, ramdisk, and
+ recovery
+
+Change-Id: Iaaba51e8c30b1dbe709a97a5f39122e48dfb6ea3
+---
+ libstdc++/Android.bp | 5 +++++
+ 1 file changed, 5 insertions(+)
+
+diff --git a/libstdc++/Android.bp b/libstdc++/Android.bp
+index 097ad3031..0c2897a4a 100644
+--- a/libstdc++/Android.bp
++++ b/libstdc++/Android.bp
+@@ -28,6 +28,11 @@ cc_library_headers {
+     system_shared_libs: [],
+ 
+     native_bridge_supported: true,
++    vendor_available: true,
++    product_available: true,
++    ramdisk_available: true,
++    vendor_ramdisk_available: true,
++    recovery_available: true,
+     host_supported: true,
+     host_cross_supported: true,
+     target: {

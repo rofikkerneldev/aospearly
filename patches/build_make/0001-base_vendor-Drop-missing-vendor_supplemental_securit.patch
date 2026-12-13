@@ -1,0 +1,25 @@
+From 9da165d52c8d5a2ca2d4942c2450695e885f3e99 Mon Sep 17 00:00:00 2001
+From: Abdur Rofik <rofikcoga@gmail.com>
+Date: Mon, 7 Dec 2026 18:44:40 +0100
+Subject: base_vendor: Drop missing vendor_supplemental_security_patches.xml
+
+Change-Id: I20f27475d8b3d73fb76531a1d85e1062a37f5ee8
+---
+ target/product/base_vendor.mk | 4 ----
+ 1 file changed, 4 deletions(-)
+
+diff --git a/target/product/base_vendor.mk b/target/product/base_vendor.mk
+index 1b51826138..3cfaee5bc9 100644
+--- a/target/product/base_vendor.mk
++++ b/target/product/base_vendor.mk
+@@ -113,10 +113,6 @@ PRODUCT_PACKAGES_SHIPPING_API_LEVEL_29 += \
+ PRODUCT_PACKAGES += \
+     vendor_compatibility_matrix.xml \
+ 
+-# Supplemental security patches XML for vendor partition
+-PRODUCT_PACKAGES += \
+-    vendor_supplemental_security_patches.xml
+-
+ # Base modules and settings for the debug ramdisk, which is then packed
+ # into a boot-debug.img and a vendor_boot-debug.img.
+ PRODUCT_PACKAGES += \
