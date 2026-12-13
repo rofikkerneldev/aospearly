@@ -4,7 +4,7 @@ Early Android 17 / LineageOS 24.x (**QPR2**, `android-17.0.0_r2`) working
 tree — patches and a sync/apply toolchain for people who want to build
 before LineageOS opens the `lineage-24.2` branches.
 
-Built and boot-tested on **LG Velvet (timelm, sm8250)**. The patches are
+Built and boot-tested on **LG V60 ThinQ (timelm, sm8250)**. The patches are
 generic (framework / build-system), so other devices should work too, but
 only timelm is verified.
 
