@@ -34,9 +34,7 @@ lunch lineage_timelm-cp4a-eng
 mka bacon
 ```
 
-`apply.sh` uses `git am --3way`, so the commits keep their original
-author. That matters: if you push the result to Gerrit later, the
-attribution stays with the original author, not whoever pushed it.
+`apply.sh` 
 
 `sync.sh` initialises from `lineage-24.0` (the branch LineageOS actually
 publishes today) and overlays `manifest/qpr2-early.xml`. Do **not** use
@@ -54,13 +52,12 @@ name still points at the old 24.0 content.
 | `patches/build_soong/` | `build/soong` | allowlist the kernel build env vars |
 | `patches/build_make/` | `build/make` | drop a missing supplemental security patches file |
 
-Each patch is a normal `git am` mailbox commit with a `Change-Id`, so it
-can be pushed to Gerrit once the branch opens.
+
 
 ## Requirements
 
 - A Linux host with the usual AOSP build dependencies
-- `repo` from https://storage.googleapis.com/git-repo-downloads/repo
+- `repo` 
 - **~250 GB** free disk for a full tree
 
 ## License
