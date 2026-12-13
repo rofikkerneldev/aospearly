@@ -4,6 +4,10 @@ Date: Mon, 7 Dec 2026 18:44:40 +0100
 Subject: soong: Allowlist INLINE_KERNEL_BUILDING and
  TARGET_PREBUILT_KERNEL_HEADERS
 
+INLINE_KERNEL_BUILDING and TARGET_PREBUILT_KERNEL_HEADERS are read
+through the Make-to-Soong environment after QPR2. Add both to the
+allowlist so the build does not abort on undeclared variables.
+
 Change-Id: I0f7c7934747e24f925fa1312bf05fa546a8f58f5
 ---
  soong_used_env_vars.txt | 2 ++
