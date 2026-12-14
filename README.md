@@ -64,6 +64,28 @@ merge commit for each fork from the LineageOS GitHub mirror and applies
 ./merge-qpr2.sh ~/los24.2 bionic   # one repo
 ```
 
+The tarballs were generated against these `lineage-24.0` tips. They have
+not moved since; if they ever do, `merge-qpr2.sh` refuses to commit a
+merge that still contains `<<<<<<<` markers and tells you which files
+need attention:
+
+| Repo | `lineage-24.0` | QPR2 commit merged |
+|---|---|---|
+| bionic | `ff3bb041` | `1e1721d7` |
+| build/make | `90d00638` | `db2af427` |
+| build/soong | `e25cd8c9` | `dd2b84ae` |
+| frameworks/av | `a4cbc7ea` | `358ba8a2` |
+| system/core | `65d661b1` | `f27a8b52` |
+| packages/modules/Bluetooth | `c5517a65` | `7b79fed7` |
+
+### Release config
+
+QPR2 removed the `release_config {}` / `build_config {}` blocks from the
+release config map, so the stock 24.0 `vendor/lineage` aborts with
+`unknown field: release_config`. `sync.sh` runs `fix-vendor-lineage.sh`,
+which drops those blocks and points `os_branch` at `lineage-24.2`. Run it
+by hand with `./fix-vendor-lineage.sh ~/los24.2`.
+
 ## Patch sets
 
 | Directory | Project | What it does |

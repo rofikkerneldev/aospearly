@@ -44,6 +44,11 @@ repo sync -c -j"$JOBS" --no-clone-bundle --force-sync
 # on lineage-24.0 and patches/ will not apply.  Not optional.
 "$HERE/merge-qpr2.sh" "$DEST"
 
+# MANDATORY: QPR2 removed release_config/build_config from the release
+# config map.  Without this the build aborts on "unknown field:
+# release_config".
+"$HERE/fix-vendor-lineage.sh" "$DEST"
+
 echo
 echo "Tree ready at: $DEST"
 echo "Next: $HERE/apply.sh $DEST"

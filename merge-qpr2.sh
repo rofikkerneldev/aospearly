@@ -112,16 +112,35 @@ for pin in "${PINS[@]}"; do
         continue
     fi
 
-    # Apply the known-good resolution: overwrite conflicted files, delete
-    # the paths listed in .aospearly-absent, then commit the merge.
+    # Apply the known-good resolution: overwrite every conflicted file,
+    # delete the paths listed in .aospearly-absent, then verify that no
+    # conflict marker survived before committing anything.
     if tar -xzf "$tarball" -C "$dir" \
         && { [ ! -f "$dir/.aospearly-absent" ] || \
              while IFS= read -r f; do [ -n "$f" ] && rm -f "$dir/$f"; done < "$dir/.aospearly-absent"; } \
-        && rm -f "$dir/.aospearly-absent" \
-        && git -C "$dir" add -A \
-        && git -C "$dir" commit -q --no-edit -m "Merge tag 'android-17.0.0_r2' into lineage-24.2" \
+        && rm -f "$dir/.aospearly-absent" "$dir/.aospearly-files" \
+        && git -C "$dir" add -A; then
+
+        # Do not trust "resolved": look for real markers on disk.
+        markers="$(git -C "$dir" grep -IlE '^(<<<<<<<|>>>>>>>) ' -- . 2>/dev/null || true)"
+        if [ -n "$markers" ]; then
+            echo "    error: conflict markers remain after overlay:" >&2
+            echo "$markers" | sed 's/^/      /' >&2
+            echo "    (tarball is stale for this repo; restoring $before)" >&2
+            git -C "$dir" reset -q --hard "$before"
+            fail=1
+            continue
+        fi
+
+        if git -C "$dir" commit -q --no-edit \
+              -m "Merge tag 'android-17.0.0_r2' into lineage-24.2" \
               -m "Merged from LineageOS GitHub commit $target."; then
-        echo "    resolved from resolve/$name.tar.gz"
+            echo "    resolved from resolve/$name.tar.gz"
+        else
+            echo "    error: merge commit failed; restoring $before" >&2
+            git -C "$dir" reset -q --hard "$before"
+            fail=1
+        fi
     else
         echo "    error: overlay failed; restoring $before" >&2
         git -C "$dir" merge --abort >/dev/null 2>&1 || git -C "$dir" reset -q --hard "$before"
